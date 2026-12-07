@@ -83,6 +83,18 @@ export const PAGES: PageDef[] = [
     toggleable: false,
     keywords: 'hellonoon studio',
   },
+
+  // AGPL source offer: keep reachable; do not make this toggleable.
+  {
+    key: 'colophon',
+    to: '/about-site',
+    caps: 'COLOPHON',
+    match: under('about-site'),
+    group: 'more',
+    toggleable: false,
+    keywords: 'colophon about-site license source agpl',
+    sitemap: { priority: '0.4', changefreq: 'yearly' },
+  },
 ];
 
 /** 五個主要分區：導覽列上的五個字、首頁的五顆衛星 */

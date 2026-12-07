@@ -12,7 +12,7 @@ import { onPalette, palette } from '@/lib/palette';
 import { pickText } from '@/lib/i18nText';
 import { useSiteConfig } from '@/data/siteConfig';
 import { sameTitle } from '@/lib/pageTitle';
-import { SOFTWARE_REPO } from '@/lib/siteIdentity';
+import { SOFTWARE_REPO, UPSTREAM_REPO } from '@/lib/siteIdentity';
 import { after, isArriving, transitionDot } from '@/store/pageTransition';
 import { useQaContent } from '@/data/pageContent';
 import QaAnswer from './QaAnswer';
@@ -368,13 +368,20 @@ export default function Colophon() {
       </div>
     ),
     license: (
-      <a className="cl-repo" href={SOFTWARE_REPO} target="_blank" rel="noopener noreferrer">
-        {/* 空心星：懂 GitHub 的人會想到可以按星，其他人看到的就是原始碼連結。不放星星數，數字小時反效果 */}
-        <span className="cl-repo-star" aria-hidden="true">
-          ☆
-        </span>
-        {t('colophon.repoLink')}
-      </a>
+      <>
+        <a className="cl-repo" href={SOFTWARE_REPO} target="_blank" rel="noopener noreferrer">
+          {/* 空心星：懂 GitHub 的人會想到可以按星，其他人看到的就是原始碼連結。不放星星數，數字小時反效果 */}
+          <span className="cl-repo-star" aria-hidden="true">
+            ☆
+          </span>
+          {t('colophon.repoLink')}
+        </a>
+        <p className="cl-fonts-note">
+          <a href={UPSTREAM_REPO} target="_blank" rel="noopener noreferrer">
+            Koimsurai/sora-to-ki
+          </a>
+        </p>
+      </>
     ),
   };
 

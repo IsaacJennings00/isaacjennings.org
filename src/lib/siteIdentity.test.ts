@@ -2,7 +2,17 @@
 // 站內連結判斷）錯了都沒有任何症狀。
 import { describe, expect, it } from 'vite-plus/test';
 
-import { isOriginSite, isOwnHost, isOwnUrl, setSiteIdentity, siteHost, siteTitle, siteUrl } from './siteIdentity';
+import {
+  isOriginSite,
+  isOwnHost,
+  isOwnUrl,
+  setSiteIdentity,
+  siteHost,
+  siteTitle,
+  siteUrl,
+  SOFTWARE_REPO,
+  UPSTREAM_REPO,
+} from './siteIdentity';
 
 const config = (over: Partial<Parameters<typeof setSiteIdentity>[0]> = {}) => ({
   url: 'https://www.example.com/',
@@ -63,5 +73,10 @@ describe('siteIdentity', () => {
     expect(isOriginSite('Koimsurai')).toBe(true);
     expect(isOriginSite('someone-else')).toBe(false);
     expect(isOriginSite('')).toBe(false);
+  });
+
+  it('AGPL source offer points at this fork, with upstream named separately', () => {
+    expect(SOFTWARE_REPO).toBe('https://github.com/IsaacJennings00/isaacjennings.org');
+    expect(UPSTREAM_REPO).toBe('https://github.com/Koimsurai/sora-to-ki');
   });
 });

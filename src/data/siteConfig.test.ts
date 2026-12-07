@@ -27,25 +27,27 @@ describe('siteConfig', () => {
   });
 
   it('選單濾掉關掉的頁面，其餘順序不變', () => {
-    expect(enabledSections(ABOUT_SECTIONS, config(['log'])).map((s) => s.key)).toEqual(['setup', 'messages']);
-    expect(enabledSections(MORE_SECTIONS, config([])).map((s) => s.key)).toEqual(['photos', 'friends', 'colophon']);
+    expect(enabledSections(ABOUT_SECTIONS, config([])).map((s) => s.key)).toEqual([]);
+    expect(enabledSections(MORE_SECTIONS, config([])).map((s) => s.key)).toEqual(['colophon']);
+    // stale disabled_pages must not hide the AGPL source offer
+    expect(enabledSections(MORE_SECTIONS, config(['colophon'])).map((s) => s.key)).toEqual(['colophon']);
   });
 
   it('無前綴路徑對得到分區；不屬於任何分區的路徑（文章、管理後台）是 undefined', () => {
     expect(sectionOfPath('about-site')?.key).toBe('colophon');
-    expect(sectionOfPath('history')?.key).toBe('log');
+    expect(sectionOfPath('history')).toBeUndefined();
     expect(sectionOfPath('blog/some-post')).toBeUndefined();
   });
 
-  it('關掉的頁面要擋，沒關的放行', async () => {
-    vi.stubGlobal('fetch', () => Promise.resolve(new Response(JSON.stringify(config(['setup'])))));
+  it('關掉的頁面要擋，沒關的放行；colophon 不能被關掉', async () => {
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response(JSON.stringify(config(['colophon'])))));
     const qc = new QueryClient();
-    expect(await isPageDisabled(qc, 'setup')).toBe(true);
-    expect(await isPageDisabled(qc, 'photos')).toBe(false);
+    expect(await isPageDisabled(qc, 'about-site')).toBe(false);
+    expect(await isPageDisabled(qc, 'about')).toBe(false);
   });
 
   it('後端連不上時當作全部開著（不能整站的頁面一起 404）', async () => {
     vi.stubGlobal('fetch', () => Promise.reject(new Error('ECONNREFUSED')));
-    expect(await isPageDisabled(new QueryClient(), 'setup')).toBe(false);
+    expect(await isPageDisabled(new QueryClient(), 'about-site')).toBe(false);
   });
 });

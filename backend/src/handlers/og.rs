@@ -69,10 +69,11 @@ struct Page {
     sub: &'static str,
 }
 
-const PAGES: [Page; 3] = [
+const PAGES: [Page; 4] = [
     Page { key: "home", name: "", caps: "", sub: "og.tagline" },
     Page { key: "notes", name: "siteNav.notes", caps: "BLOG", sub: "blog.subtitle" },
     Page { key: "about", name: "siteNav.aboutAll", caps: "ABOUT", sub: "about.description" },
+    Page { key: "colophon", name: "colophon.title", caps: "COLOPHON", sub: "colophon.subtitle" },
 ];
 
 /// 首頁那張的背景（主星）不需要資料：每一顆整個進程各算一次，站長換了預設天體才會算到別顆。

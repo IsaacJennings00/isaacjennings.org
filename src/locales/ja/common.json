@@ -738,7 +738,7 @@
     "text_rule3": "作品ページの螺旋にある星は、どれもひとつのリポジトリの数字から育っている。数字を変えてひとつ作り、育つ過程を一歩ずつ見てみる。",
     "title_license": "ライセンス",
     "qaHeading": "よくある質問 Q&A",
-    "text_license": "このサイトは sora-to-ki で動いています。コードは AGPL-3.0 で公開、記事・写真・その他のコンテンツは著作権を保有します。",
+    "text_license": "このサイトは改変した sora-to-ki を AGPL-3.0 で動かしています。対応するソースは下のリンク（Koimsurai/sora-to-ki からの派生）。記事・写真・その他のコンテンツは著作権を保有します。",
     "swatchGround": "黒は紙",
     "swatchPaper": "白はインク",
     "swatchSignal": "{{signal}}は信号",

@@ -1,7 +1,7 @@
 import { queryOptions, useQuery, type QueryClient } from '@tanstack/react-query';
 import type { SiteConfig } from '@koimsurai/api-types';
 import { apiUrl } from '@/lib/api';
-import { PAGES, type SiteSection } from './siteSections';
+import { PAGES, TOGGLEABLE_KEYS, type SiteSection } from './siteSections';
 
 // 站台設定（站名、哪幾頁關掉了），後台與 MCP 改的那份（後端 handlers/site_config）。
 // root 的 beforeLoad 先抓一次，SSR 時就有、跟著 dehydrate 進頁面，元件裡直接讀不用等。
@@ -44,9 +44,11 @@ export function useSiteConfig(): SiteConfig {
   return useQuery(siteConfigQueryOptions).data ?? FALLBACK;
 }
 
-/** 濾掉關掉的頁面（選單、命令面板用） */
+/** 濾掉關掉的頁面（選單、命令面板用）。Non-toggleable pages (e.g. AGPL colophon) stay visible. */
 export function enabledSections(sections: SiteSection[], config: SiteConfig): SiteSection[] {
-  return sections.filter((s) => !config.disabled_pages.includes(s.key));
+  return sections.filter(
+    (s) => !TOGGLEABLE_KEYS.includes(s.key) || !config.disabled_pages.includes(s.key),
+  );
 }
 
 export function useEnabledSections(sections: SiteSection[]): SiteSection[] {
@@ -61,7 +63,7 @@ export function sectionOfPath(basePath: string): SiteSection | undefined {
 /** 路由的 beforeLoad 用：這一頁被關掉了就回 true（呼叫端丟 notFound） */
 export async function isPageDisabled(queryClient: QueryClient, basePath: string): Promise<boolean> {
   const section = sectionOfPath(basePath);
-  if (!section) return false;
+  if (!section || !TOGGLEABLE_KEYS.includes(section.key)) return false;
   const config = await queryClient.query(siteConfigQueryOptions);
   return config.disabled_pages.includes(section.key);
 }

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { recentPostsFullQueryOptions, blogCategoriesQueryOptions, blogTagsQueryOptions } from '@/data/blogList';
 // 頁面：登記表裡的每一頁（首頁、導覽列的每一區、兩個選單），搜尋別名也在登記表裡
 import { PAGES } from '@/data/siteSections';
-import { useSiteConfig } from '@/data/siteConfig';
+import { enabledSections, useSiteConfig } from '@/data/siteConfig';
 import { closeCommandPalette, toggleCommandPalette, useCommandPaletteOpen } from '@/store/commandPaletteStore';
 import './CommandPalette.css';
 import { useCategoryLabel } from '@/lib/categoryLabel';
@@ -19,9 +19,9 @@ export default function CommandPalette() {
   const open = useCommandPaletteOpen();
   const navigate = useLocaleNavigate();
   const navLocale = useLocale();
-  // 站台設定關掉的頁面不列
-  const disabled = useSiteConfig().disabled_pages;
-  const pages = useMemo(() => PAGES.filter((p) => !disabled.includes(p.key)), [disabled]);
+  // 站台設定關掉的頁面不列（non-toggleable pages such as the AGPL colophon stay）
+  const config = useSiteConfig();
+  const pages = useMemo(() => enabledSections(PAGES, config), [config]);
 
   // ⌘K / Ctrl+K 開關
   useEffect(() => {

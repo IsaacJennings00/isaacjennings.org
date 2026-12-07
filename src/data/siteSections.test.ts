@@ -22,7 +22,8 @@ describe('頁面登記表', () => {
     expect(PAGES[0]?.key).toBe('home');
     expect(MAIN_SECTIONS.map((p) => p.key)).toEqual(['notes', 'about', 'hellonoon']);
     expect(ABOUT_SECTIONS).toEqual([]);
-    expect(MORE_SECTIONS).toEqual([]);
+    expect(MORE_SECTIONS.map((p) => p.key)).toEqual(['colophon']);
+    expect(MORE_SECTIONS[0]?.toggleable).toBe(false);
     expect(MAIN_SECTIONS.find((p) => p.key === 'hellonoon')?.href).toBe('https://hellonoon.studio');
   });
 

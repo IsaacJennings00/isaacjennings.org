@@ -738,7 +738,7 @@
     "text_rule3": "作品頁螺旋上的每一顆星，都是照一個 repo 的數字長出來的。調整數字做一顆，再一步一步看它怎麼長成。",
     "title_license": "授權",
     "qaHeading": "常見問題 Q&A",
-    "text_license": "這個站用 sora-to-ki 架設，程式碼以 AGPL-3.0 開源；文章、照片與其他內容保留所有權利。",
+    "text_license": "這個站跑的是改過的 sora-to-ki，以 AGPL-3.0 授權。對應原始碼見下方連結（改自 Koimsurai/sora-to-ki）。文章、照片與其他內容保留所有權利。",
     "swatchGround": "黑，是紙",
     "swatchPaper": "白，是墨",
     "swatchSignal": "{{signal}}，是訊號",

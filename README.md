@@ -1,13 +1,17 @@
+> **This repository is the corresponding source for [isaacjennings.org](https://isaacjennings.org).**  
+> It is a modified [sora-to-ki](https://github.com/Koimsurai/sora-to-ki) under **AGPL-3.0**.  
+> Site software: AGPL-3.0 (`LICENSE`). Posts, photos, and other personal content: all rights reserved.
+
 <div align="center">
 
 <img src="public/favicon.svg" width="72" alt="sora-to-ki logo" />
 
-# sora-to-ki
+# sora-to-ki (isaacjennings.org fork)
 
 **Nothing else here: only the night, white ink, and a faint light.**
 
-A one-person site: notes, moments, works, a collection and a voyage log, all strung together in one night sky.<br/>
-This is the source of [**宙と木 (koimsurai.com)**](https://koimsurai.com), and you can run it as your own site.
+A one-person site adapted from [**sora-to-ki**](https://github.com/Koimsurai/sora-to-ki) for [isaacjennings.org](https://isaacjennings.org).<br/>
+Upstream is the source of [**宙と木 (koimsurai.com)**](https://koimsurai.com).
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md)
 
